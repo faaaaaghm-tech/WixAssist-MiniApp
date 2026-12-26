@@ -1,16 +1,56 @@
-<div class="card">
+<div class="item">
+      <div class="item-left">
+        <div class="item-icon">💎</div>
+        <div>
+          <h3>Premium</h3>
+          <p>Дополнительные функции</p>
+        </div>
+      </div>
+      <button class="btn" onclick="showPage('premium')">Открыть</button>
+    </div>
+
+    <div class="item">
+      <div class="item-left">
+        <div class="item-icon">🎁</div>
+        <div>
+          <h3>Подарки</h3>
+          <p>Специальные предложения</p>
+        </div>
+      </div>
+      <span class="badge">Скоро</span>
+    </div>
+  </div>
+</section>
+
+<!-- PREMIUM -->
+<section class="page" id="premium">
+
+  <div class="card premium">
+    <div style="font-size:40px">👑</div>
+    <h2>Wix Assistant Premium</h2>
+    <p>Открой дополнительные возможности и получи особый статус.</p>
+    <button class="btn full" onclick="premiumInfo()">
+      Подробнее
+    </button>
+  </div>
+
+  <div class="section-title">Преимущества</div>
+
+  <div class="card">
     <div class="item">
       <div class="item-left">
         <div class="item-icon">✨</div>
         <h3>Особый статус</h3>
       </div>
     </div>
+
     <div class="item">
       <div class="item-left">
         <div class="item-icon">🎨</div>
         <h3>Дополнительная кастомизация</h3>
       </div>
     </div>
+
     <div class="item">
       <div class="item-left">
         <div class="item-icon">⚡</div>
@@ -26,7 +66,7 @@
 
   <div class="card">
     <div class="empty">
-      <div>📭</div>
+      <div class="big">📭</div>
       <h3>Пока пусто</h3>
       <p>Здесь будут отображаться уведомления от Wix Assistant.</p>
     </div>
@@ -38,34 +78,34 @@
   <div class="section-title">⚙️ Настройки</div>
 
   <div class="card">
-    <div class="item">
+    <div class="setting-row">
       <div class="item-left">
         <div class="item-icon">🌙</div>
         <div>
           <h3>Тема</h3>
-          <p>Тема Telegram</p>
+          <span>Тёмная</span>
         </div>
       </div>
-      <span class="badge">Авто</span>
+      <span>✓</span>
     </div>
 
-    <div class="item">
+    <div class="setting-row">
       <div class="item-left">
         <div class="item-icon">🌐</div>
         <div>
           <h3>Язык</h3>
-          <p>Русский</p>
+          <span>Русский</span>
         </div>
       </div>
       <span>›</span>
     </div>
 
-    <div class="item">
+    <div class="setting-row">
       <div class="item-left">
         <div class="item-icon">🔔</div>
         <div>
           <h3>Уведомления</h3>
-          <p>Управление уведомлениями</p>
+          <span>Управление уведомлениями</span>
         </div>
       </div>
       <span>›</span>
@@ -74,34 +114,43 @@
 
   <div class="card">
     <h3>О приложении</h3>
-    <p style="color:var(--hint);font-size:13px">
+    <p style="color:var(--muted);font-size:13px;line-height:1.7">
       Wix Assistant Mini App<br>
-      Версия 1.0.0
+      Версия 1.1.0
     </p>
   </div>
+
+  <div class="version">Wix1za © 2026</div>
 </section>
 
-<!-- НАВИГАЦИЯ -->
+<!-- НИЖНЕЕ МЕНЮ -->
 <nav class="nav">
+
   <button class="active" onclick="showPage('home',this)">
-    <span>⌂</span>Главная
+    <span class="nav-icon">⌂</span>
+    Главная
   </button>
 
   <button onclick="showPage('profile',this)">
-    <span>👤</span>Профиль
+    <span class="nav-icon">👤</span>
+    Профиль
   </button>
 
   <button onclick="showPage('shop',this)">
-    <span>🛒</span>Магазин
+    <span class="nav-icon">🛒</span>
+    Магазин
   </button>
 
   <button onclick="showPage('notifications',this)">
-    <span>🔔</span>Уведомления
+    <span class="nav-icon">🔔</span>
+    Новости
   </button>
 
   <button onclick="showPage('settings',this)">
-    <span>⚙️</span>Настройки
+    <span class="nav-icon">⚙️</span>
+    Настройки
   </button>
+
 </nav>
 
 <script>
@@ -110,11 +159,13 @@ const tg = window.Telegram?.WebApp;
 if (tg) {
   tg.ready();
   tg.expand();
+  tg.setHeaderColor('#10131c');
+  tg.setBackgroundColor('#10131c');
 }
 
 function showPage(page, button) {
-  document.querySelectorAll('.page').forEach(p => {
-    p.classList.remove('active');
+  document.querySelectorAll('.page').forEach(el => {
+    el.classList.remove('active');
   });
 
   document.getElementById(page).classList.add('active');
@@ -128,31 +179,37 @@ function showPage(page, button) {
     settings: 'Настройки'
   };
 
-  document.getElementById('headerTitle').textContent = titles[page];
-
-  document.querySelectorAll('.nav button').forEach(b => {
-    b.classList.remove('active');
+  document.getElementById('headerTitle').textContent = titles[page];document.querySelectorAll('.nav button').forEach(el => {
+    el.classList.remove('active');
   });
 
   if (button) {
     button.classList.add('active');
-  } else {
-    document.querySelectorAll('.nav button').forEach(b => {
-      if (b.getAttribute('onclick')?.includes("'home'")) {
-        b.classList.toggle('active', page === 'home');
-      }
-    });
+  } else if (page === 'home') {
+    document.querySelector('.nav button').classList.add('active');
   }
 
-  if (tg?.HapticFeedback) {
-    tg.HapticFeedback.selectionChanged();
-  }
+  tg?.HapticFeedback?.selectionChanged();
 }
 
 function premiumInfo() {
   tg?.showAlert(
-    'Покупка Premium пока не подключена. Она будет добавлена через сервер бота.'
+    'Покупка Premium пока не подключена. Скоро появится возможность оформления подписки.'
   );
+}
+
+function setAvatar(element, user) {
+  element.textContent = '';
+
+  if (user.photo_url) {
+    const img = document.createElement('img');
+    img.src = user.photo_url;
+    img.alt = 'Avatar';
+    element.appendChild(img);
+  } else {
+    element.textContent =
+      (user.first_name || 'W').charAt(0).toUpperCase();
+  }
 }
 
 function loadTelegramUser() {
@@ -177,18 +234,8 @@ function loadTelegramUser() {
 
   document.getElementById('telegramId').textContent = user.id;
 
-  const avatar = user.photo_url;if (avatar) {
-    ['avatar', 'profileAvatar'].forEach(id => {
-      document.getElementById(id).innerHTML =
-        <img src="${avatar}" alt="Avatar">;
-    });
-  } else {
-    document.getElementById('avatar').textContent =
-      name.charAt(0).toUpperCase();
-
-    document.getElementById('profileAvatar').textContent =
-      name.charAt(0).toUpperCase();
-  }
+  setAvatar(document.getElementById('avatar'), user);
+  setAvatar(document.getElementById('profileAvatar'), user);
 }
 
 loadTelegramUser();
